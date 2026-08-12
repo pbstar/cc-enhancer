@@ -1,0 +1,75 @@
+{
+  "name": "cc-enhancer",
+  "displayName": "Claude Code 增强工具",
+  "description": "Claude Code 增强工具：右键快速把文件/选中代码加入上下文，后续可持续扩展更多增强能力。",
+  "version": "0.1.0",
+  "publisher": "pbstar",
+  "icon": "images/logo.jpeg",
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "上下文",
+    "context",
+    "右键菜单"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node esbuild.config.mjs && vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ccEnhance.addFile",
+        "title": "Claude Code: 添加文件到上下文"
+      },
+      {
+        "command": "ccEnhance.addSelection",
+        "title": "Claude Code: 添加选中代码到上下文"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ccEnhance.addFile",
+          "when": "!explorerResourceIsFolder",
+          "group": "1_claude@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "ccEnhance.addSelection",
+          "when": "editorHasSelection && !terminalFocus",
+          "group": "1_claude@1"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pbstar/cc-enhancer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pbstar/cc-enhancer/issues"
+  },
+  "homepage": "https://github.com/pbstar/cc-enhancer#readme",
+  "author": "pbstar",
+  "license": "MIT"
+}
