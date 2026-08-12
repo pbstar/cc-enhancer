@@ -54,7 +54,7 @@ VS Code 的右键菜单在窗口重载后刷新。若刚安装扩展，请重启
 
 ## 🚀 开发说明
 
-技术栈：TypeScript + VS Code Extension API + esbuild（与 [watch-stock](https://github.com/pbstar/watch-stock) 一致的工程化结构）。
+技术栈：TypeScript + VS Code Extension API + esbuild。
 
 ```bash
 npm install          # 安装依赖
