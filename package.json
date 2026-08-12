@@ -1,7 +1,7 @@
 {
   "name": "cc-enhancer",
   "displayName": "Claude Code 增强工具",
-  "description": "Claude Code 增强工具：右键快速把文件/选中代码加入上下文，后续可持续扩展更多增强能力。",
+  "description": "右键快速把文件/选中代码加入上下文",
   "version": "0.1.0",
   "publisher": "pbstar",
   "icon": "images/logo.jpeg",

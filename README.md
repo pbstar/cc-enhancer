@@ -74,13 +74,6 @@ src/
 └── constants.ts   # 命令 ID 常量
 ```
 
-### 关键设计决策
-
-- **命令注册集中在 `commands.ts`**：命令 ID 集中在 `constants.ts`，禁止在其他文件注册命令。
-- **配置统一走 `config.ts`**：业务代码禁止直接 `getConfiguration`。
-- **零侵入**：不修改/打补丁任何 Claude 扩展文件，仅调用官方已注册的公开命令。
-- **命令缺失回退**：官方注入命令是内部 API（非公开承诺稳定），通过 `getCommands()` 动态检测 + 双命令回退抵御升级改名。
-
 ## 📝 反馈建议
 
 欢迎在 [GitHub Issues](https://github.com/pbstar/cc-enhancer/issues) 提交问题与建议。
