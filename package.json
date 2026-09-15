@@ -1,8 +1,8 @@
 {
   "name": "cc-enhancer",
   "displayName": "Claude Code 增强工具",
-  "description": "右键快速把文件/选中代码加入上下文",
-  "version": "0.1.0",
+  "description": "右键快速把文件/选中代码加入上下文，支持 VS Code 内注入与 Claude 桌面端复制",
+  "version": "0.2.0",
   "publisher": "pbstar",
   "icon": "images/logo.jpeg",
   "engines": {
@@ -36,6 +36,14 @@
       {
         "command": "ccEnhance.addSelection",
         "title": "Claude Code: 添加选中代码到上下文"
+      },
+      {
+        "command": "ccEnhance.copyFileRef",
+        "title": "Claude Code: 复制文件引用"
+      },
+      {
+        "command": "ccEnhance.copySelectionRef",
+        "title": "Claude Code: 复制选中代码引用"
       }
     ],
     "menus": {
@@ -44,6 +52,11 @@
           "command": "ccEnhance.addFile",
           "when": "!explorerResourceIsFolder",
           "group": "1_claude@1"
+        },
+        {
+          "command": "ccEnhance.copyFileRef",
+          "when": "!explorerResourceIsFolder",
+          "group": "1_claude@2"
         }
       ],
       "editor/context": [
@@ -51,8 +64,23 @@
           "command": "ccEnhance.addSelection",
           "when": "editorHasSelection && !terminalFocus",
           "group": "1_claude@1"
+        },
+        {
+          "command": "ccEnhance.copySelectionRef",
+          "when": "editorHasSelection && !terminalFocus",
+          "group": "1_claude@2"
         }
       ]
+    },
+    "configuration": {
+      "title": "Claude Code 增强工具",
+      "properties": {
+        "ccEnhance.focusDesktop": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "复制引用后自动把 Claude 桌面端切到前台，便于直接粘贴。仅在 macOS 上生效；关闭后只写剪贴板，不改变窗口焦点。"
+        }
+      }
     }
   },
   "devDependencies": {

@@ -12,8 +12,19 @@ export const CLAUDE_CMD = {
   terminal: "claude-code.insertAtMentioned",
 } as const;
 
+/** Claude 桌面端标识 */
+export const DESKTOP = {
+  /**
+   * macOS bundle id。用 bundle id 而非应用名，避免应用改名或存在多份副本时
+   * 激活到错误的进程。取自 Claude.app 的 CFBundleIdentifier。
+   */
+  macBundleId: "com.anthropic.claudefordesktop",
+} as const;
+
 /** 本扩展注册的命令 ID */
 export const CMD = {
   addFile: "ccEnhance.addFile",
   addSelection: "ccEnhance.addSelection",
+  copyFileRef: "ccEnhance.copyFileRef",
+  copySelectionRef: "ccEnhance.copySelectionRef",
 } as const;

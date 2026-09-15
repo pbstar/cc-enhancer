@@ -11,4 +11,11 @@ export const config = {
       .getConfiguration("claudeCode")
       .get<boolean>("useTerminal", false);
   },
+
+  /** 复制引用后是否自动把 Claude 桌面端切到前台（便于直接粘贴） */
+  focusDesktop(): boolean {
+    return vscode.workspace
+      .getConfiguration("ccEnhance")
+      .get<boolean>("focusDesktop", true);
+  },
 };

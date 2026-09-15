@@ -4,14 +4,29 @@ VS Code 扩展，为 [Claude Code 扩展](https://code.claude.com) 补上"右键
 
 ## ✨ 核心功能
 
+### 一、注入到 VS Code 内的 Claude（终端 / 官方扩展）
+
 | 场景 | 操作 | 注入内容 |
 |---|---|---|
-| 📝 编辑器选中代码 | 选中代码 → 右键 → **添加选中代码到上下文** | `@相对路径#行号-行号` |
+| 📝 编辑器选中代码 | 选中代码 → 右键 → **添加选中代码到上下文** | `@相对路径#L行号-行号` |
 | 📁 资源管理器右键文件 | 右键文件 → **添加文件到上下文** | `@相对路径` |
 
 - 复用官方扩展已注册的注入命令，**零侵入、零副作用**，行为与 `alt+k` 原生入口完全一致；
 - 自动识别原生 UI / 终端模式（`claudeCode.useTerminal`），命令缺失时自动回退；
 - 目录场景不提供菜单项（官方暂无目录注入通道，详见设计文档）。
+
+### 二、复制引用到 Claude 桌面端（Code tab）
+
+| 场景 | 操作 | 剪贴板内容 |
+|---|---|---|
+| 📝 编辑器选中代码 | 选中代码 → 右键 → **复制选中代码引用** | `@相对路径#L行号-行号` |
+| 📁 资源管理器右键文件 | 右键文件 → **复制文件引用** | `@相对路径` |
+
+点击后会自动把 Claude 桌面端切到前台，回到输入框 `Cmd+V` 即可。
+
+> **为什么桌面端要手动粘贴？** 桌面端与 VS Code 是两个独立进程，官方没有提供任何
+> 面向第三方、能写入「已有会话」输入框的通道（`claude://code/new` 深链只能开新会话）。
+> 所以这里选择最可靠的做法：备好引用串 + 把人送到粘贴位置。
 
 ## ⚡ 快速开始
 
@@ -24,14 +39,19 @@ VS Code 扩展，为 [Claude Code 扩展](https://code.claude.com) 补上"右键
 
 ### 使用步骤
 
-1. **加入选中代码**：在编辑器中选中一段代码 → 右键 → 点击「添加选中代码到上下文」，Claude 输入框即出现 `@相对路径#行-行`。
+1. **加入选中代码**：在编辑器中选中一段代码 → 右键 → 点击「添加选中代码到上下文」，Claude 输入框即出现 `@相对路径#L行-行`。
 2. **加入文件**：在资源管理器中右键一个文件 → 点击「添加文件到上下文」，Claude 输入框即出现 `@相对路径`。
+3. **发给桌面端**：右键 → 点击「复制…引用」，窗口自动切到 Claude 桌面端，在 Code tab 输入框 `Cmd+V` 粘贴即可。
 
-> 前提：已安装并启用 Anthropic 的 [Claude Code 扩展](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)。
+> 前提：第 1、2 步需已安装并启用 Anthropic 的 [Claude Code 扩展](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)；第 3 步不依赖该扩展。
 
 ## ⚙️ 配置
 
-无独立配置项；自动读取 Claude Code 扩展自身的配置：
+| 配置项 | 默认 | 说明 |
+|---|---|---|
+| `ccEnhance.focusDesktop` | `true` | 复制引用后自动把 Claude 桌面端切到前台（仅 macOS）。关闭后只写剪贴板，不抢焦点 |
+
+同时自动读取 Claude Code 扩展自身的配置：
 
 | 配置项 | 默认 | 说明 |
 |---|---|---|
@@ -52,6 +72,12 @@ VS Code 扩展，为 [Claude Code 扩展](https://code.claude.com) 补上"右键
 
 VS Code 的右键菜单在窗口重载后刷新。若刚安装扩展，请重启窗口（`Cmd+Shift+P` → `Developer: Reload Window`）。
 
+### 4. 桌面端粘贴后引用没被识别❓
+
+- 确认粘贴的是完整 token（含尾随空格），且粘贴位置后方是空白或行尾；
+- 桌面端与 VS Code 的**工作目录需一致**：引用是相对路径，工作目录不同会指向不存在的文件；
+- 云端 / WSL 会话不支持 `@` 文件引用，只有本地会话可用。
+
 ## 🚀 开发说明
 
 技术栈：TypeScript + VS Code Extension API + esbuild。
@@ -70,8 +96,9 @@ npm run build        # 类型检查 + esbuild 打包 + vsce 打包成 .vsix
 src/
 ├── extension.ts   # 插件入口（activate/deactivate）
 ├── commands.ts    # 命令注册与实现（命令统一在此注册）
+├── mention.ts     # mention 文本生成 + 桌面端激活
 ├── config.ts      # 配置统一访问入口
-└── constants.ts   # 命令 ID 常量
+└── constants.ts   # 命令 ID / 桌面端标识常量
 ```
 
 ## 📝 反馈建议
