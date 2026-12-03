@@ -1,5 +1,13 @@
 # 🚀 Claude Code 增强工具（cc-enhancer）
 
+> ## ⚠️ 项目已停止维护并下线
+>
+> 本仓库（cc-enhancer）**已停止维护，扩展已从 VS Code Marketplace 下线**，不再提供新功能与问题修复。
+>
+> 其中「复制引用」功能已迁移至新项目 👉 [**pbstar/pbstar-vscode**](https://github.com/pbstar/pbstar-vscode)，后续更新与支持请前往该仓库。
+>
+> 本 README 其余内容仅作历史存档参考。
+
 VS Code 扩展，为 [Claude Code 扩展](https://code.claude.com) 补上"右键加入上下文"菜单，让选中代码 / 文件一键注入 Claude 对话，替代繁琐的手动输入 `@路径`。
 
 ## ✨ 核心功能
@@ -103,7 +111,7 @@ src/
 
 ## 📝 反馈建议
 
-欢迎在 [GitHub Issues](https://github.com/pbstar/cc-enhancer/issues) 提交问题与建议。
+本项目已归档，不再处理本仓库的 Issue。相关功能与问题反馈请前往新项目 [pbstar/pbstar-vscode](https://github.com/pbstar/pbstar-vscode/issues)。
 
 ---
 
