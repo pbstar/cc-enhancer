@@ -4,7 +4,7 @@
 >
 > 本仓库（cc-enhancer）**已停止维护，扩展已从 VS Code Marketplace 下线**，不再提供新功能与问题修复。
 >
-> 其中「复制引用」功能已迁移至新项目 👉 [**pbstar/pbstar-vscode**](https://github.com/pbstar/pbstar-vscode)，后续更新与支持请前往该仓库。
+> 其中「复制引用」功能已迁移至新项目 👉 [**pbstar/menu-kit**](https://github.com/pbstar/menu-kit)，后续更新与支持请前往该仓库。
 >
 > 本 README 其余内容仅作历史存档参考。
 
